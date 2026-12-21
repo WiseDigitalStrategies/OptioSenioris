@@ -176,7 +176,19 @@ p { margin: 0 0 24px; }
 .quote-box cite { display: block; text-align: right; margin-right: -16px; }
 /* Same quote box, sitting in the page flow instead of over a photo (testimonials) */
 .quote-box.quote-box--flow { position: relative; left: auto; bottom: auto; width: auto; min-height: 0; margin: 36px 0; }
-.testimonial { max-width: 960px; margin-top: 72px; }
+.testimonials { display: grid; gap: 0 40px; margin-top: 72px; }
+.testimonial { max-width: 960px; }
+.testimonial + .testimonial { margin-top: 36px; }
+@media (min-width: 1200px) {
+  /* Two letters side by side; subgrid keeps both quote boxes level even if a note wraps */
+  .testimonials { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: auto auto; align-items: start; }
+  .testimonial { display: grid; grid-row: span 2; grid-template-rows: subgrid; max-width: none; }
+  .testimonial + .testimonial { margin-top: 0; }
+  .testimonial-note { align-self: end; }
+  .testimonials .testimonial-quote { align-self: start; }
+  .testimonials .quote-box.quote-box--flow { padding: 80px 48px 37px; margin-bottom: 0; }
+  .testimonials .testimonial-photo { width: 46%; margin: -50px -24px 20px 24px; }
+}
 .testimonial-note { margin: 0; }
 .testimonial-quote { display: flow-root; }
 .testimonial-photo { float: right; width: 320px; height: auto; margin: -50px -44px 24px 36px; border-radius: 30px; }
