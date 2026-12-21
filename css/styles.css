@@ -178,6 +178,17 @@ p { margin: 0 0 24px; }
 .quote-box.quote-box--flow { position: relative; left: auto; bottom: auto; width: auto; min-height: 0; margin: 36px 0; }
 .testimonial { max-width: 960px; margin-top: 72px; }
 .testimonial-note { margin: 0; }
+.testimonial-quote { display: flow-root; }
+.testimonial-photo { float: right; width: 320px; height: auto; margin: -50px -44px 24px 36px; border-radius: 30px; }
+.testimonial-quote .read-more { font-style: normal; margin-top: 8px; }
+.read-more[hidden], .testimonial-more[hidden] { display: none; }
+@media (max-width: 1000px) {
+  .testimonial-photo { width: 44%; margin: -40px -10px 20px 24px; }
+}
+@media (max-width: 620px) {
+  .testimonial-photo { float: none; display: block; width: 100%; margin: 0 0 24px; }
+  .testimonial-quote .read-more { width: 100%; min-width: 0; }
+}
 
 /* About: tall photo with overlapping blue panel */
 .overlap { display: grid; grid-template-columns: 587px minmax(0, 1fr); gap: 64px; align-items: start; }
